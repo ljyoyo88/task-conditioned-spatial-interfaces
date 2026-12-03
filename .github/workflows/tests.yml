@@ -8,7 +8,7 @@ jobs:
   sim:
     # The BC regression tests compare losses bit for bit with the thesis logs,
     # which were produced on macOS arm64; run on the same platform.
-    runs-on: macos-14
+    runs-on: macos-latest
     defaults:
       run:
         working-directory: sim
@@ -25,7 +25,7 @@ jobs:
         run: python -m unittest discover -s tests -t tests -v
 
   real_robot:
-    runs-on: macos-14
+    runs-on: macos-latest
     defaults:
       run:
         working-directory: real_robot
