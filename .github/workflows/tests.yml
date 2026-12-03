@@ -1,0 +1,40 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  sim:
+    # The BC regression tests compare losses bit for bit with the thesis logs,
+    # which were produced on macOS arm64; run on the same platform.
+    runs-on: macos-14
+    defaults:
+      run:
+        working-directory: sim
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install CPU test dependencies
+        run: pip install $(grep -E '^(torch|numpy|h5py|matplotlib)==' requirements.txt)
+      - name: Run tests (simulator and LeRobot tests are skipped)
+        env:
+          MPLCONFIGDIR: ${{ runner.temp }}/mpl
+        run: python -m unittest discover -s tests -t tests -v
+
+  real_robot:
+    runs-on: macos-14
+    defaults:
+      run:
+        working-directory: real_robot
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install CPU test dependencies
+        run: pip install torch==2.9.1 numpy Pillow "pytest>=8" "opencv-python-headless>=4.8,<4.12"
+      - name: Run tests (synthetic inputs; lab-script and Piper SDK tests are skipped)
+        run: python -m pytest -q real_bc/tests

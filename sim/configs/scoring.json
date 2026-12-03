@@ -1,0 +1,22 @@
+{
+  "schema": 2,
+  "name": "grasp_assisted_released_placement_v2",
+  "grasp_lift_steps": 5,
+  "fingerpad_groups": {
+    "left": ["gripper0_finger1_pad_collision"],
+    "right": ["gripper0_finger2_pad_collision"]
+  },
+  "placement": {
+    "schema": 1,
+    "name": "requested_released_placement_v1",
+    "lift_height_m": 0.02,
+    "lift_steps": 5,
+    "release_steps": 10,
+    "open_gripper_width_m": 0.06,
+    "release_linear_speed_m_s": 0.015,
+    "release_angular_speed_rad_s": 0.1,
+    "release_translation_m": 0.002,
+    "release_rotation_rad": 0.05,
+    "containment_margin_m": 0.002
+  }
+}

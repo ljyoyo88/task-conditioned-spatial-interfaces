@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "name": "two_objects_basket_v1",
+  "seed": 1729,
+  "coordinate_frame": "libero_floor_world_xy_m",
+  "workspace_xy": [-0.45, -0.38, 0.45, 0.45],
+  "anchors_xy": [[-0.15, -0.20], [0.15, -0.20]],
+  "basket_xy": [0.0, 0.25],
+  "translation_jitter_m": 0.015,
+  "anchor_jitter_m": 0.01,
+  "basket_jitter_m": 0.01,
+  "minimum_planar_gap_m": 0.012,
+  "max_proposals_per_family": 64,
+  "planning_radius_m": {
+    "alphabet_soup_1": 0.06,
+    "cream_cheese_1": 0.065,
+    "basket_1": 0.13,
+    "milk_1": 0.06,
+    "salad_dressing_1": 0.05
+  },
+  "obstacles_xy": {
+    "clear": [[-0.30, 0.07], [0.30, 0.07]],
+    "obstruction_a": [[-0.15, -0.035], [0.15, -0.035]],
+    "obstruction_b": [[-0.115, 0.07], [0.115, 0.07]]
+  },
+  "runtime": {
+    "control_freq": 20,
+    "image_size": 256,
+    "settle_steps": 10,
+    "stability_steps": 10,
+    "settle_action": [0, 0, 0, 0, 0, 0, -1],
+    "max_penetration_m": 0.002,
+    "max_stability_translation_m": 0.001,
+    "max_stability_rotation_rad": 0.01,
+    "max_initial_planar_drift_m": 0.01,
+    "max_object_speed": 0.02,
+    "max_object_angular_speed": 0.1,
+    "max_robot_joint_speed": 0.05,
+    "max_support_gap_m": 0.003
+  }
+}

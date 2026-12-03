@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+
+# data, models and outputs are not part of this repository
+*.pt
+*.npz
+runs/
+eval/
+lab_interfaces.json

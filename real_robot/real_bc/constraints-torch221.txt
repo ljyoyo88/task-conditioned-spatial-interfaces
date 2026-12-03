@@ -1,0 +1,7 @@
+# Python 3.10 baseline. Select the cu121 torch index separately on Linux.
+torch==2.2.1
+numpy==1.26.4
+Pillow==10.4.0
+pytest==8.3.5
+opencv-python-headless==4.10.0.84
+piper_sdk==0.6.1

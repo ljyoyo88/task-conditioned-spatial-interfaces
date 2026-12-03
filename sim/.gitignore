@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.DS_Store
+.mplconfig/
+runs/
+figures/
+*.pt
+*.safetensors
+# Data: only the shipped T1 arrays and manifest are tracked.
+data/**
+!data/t1/
+!data/t1/train_interface.npz
+!data/t1/manifest.json

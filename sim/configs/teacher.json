@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "name": "cartesian_high_lift_v1",
+  "max_episode_steps": 400,
+  "position_gain": 6.0,
+  "rotation_gain": 2.0,
+  "translation_action_limit": 0.7,
+  "rotation_action_limit": 0.5,
+  "grip_site_rotation": [
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      -1
+    ]
+  ],
+  "approach_height_m": 0.26,
+  "transport_height_m": 0.3,
+  "release_height_m": 0.18,
+  "retreat_height_m": 0.32,
+  "grasp_root_z_offset_m": {
+    "alphabet_soup_1": 0.015,
+    "cream_cheese_1": -0.003
+  },
+  "phases": [
+    {
+      "name": "approach",
+      "min_steps": 5,
+      "max_steps": 80,
+      "position_tolerance_m": 0.008
+    },
+    {
+      "name": "descend",
+      "min_steps": 5,
+      "max_steps": 100,
+      "position_tolerance_m": 0.005
+    },
+    {
+      "name": "close",
+      "min_steps": 15,
+      "max_steps": 15,
+      "position_tolerance_m": 1.0
+    },
+    {
+      "name": "lift",
+      "min_steps": 5,
+      "max_steps": 80,
+      "position_tolerance_m": 0.012
+    },
+    {
+      "name": "transport",
+      "min_steps": 5,
+      "max_steps": 100,
+      "position_tolerance_m": 0.008
+    },
+    {
+      "name": "lower",
+      "min_steps": 5,
+      "max_steps": 60,
+      "position_tolerance_m": 0.005
+    },
+    {
+      "name": "open",
+      "min_steps": 15,
+      "max_steps": 15,
+      "position_tolerance_m": 1.0
+    },
+    {
+      "name": "retreat",
+      "min_steps": 5,
+      "max_steps": 60,
+      "position_tolerance_m": 0.012
+    },
+    {
+      "name": "hold",
+      "min_steps": 30,
+      "max_steps": 30,
+      "position_tolerance_m": 1.0
+    }
+  ]
+}

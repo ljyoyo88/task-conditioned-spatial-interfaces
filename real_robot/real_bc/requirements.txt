@@ -1,0 +1,4 @@
+numpy>=1.24,<2
+torch>=2.2.1
+Pillow>=9
+piper_sdk>=0.6.1,<0.7

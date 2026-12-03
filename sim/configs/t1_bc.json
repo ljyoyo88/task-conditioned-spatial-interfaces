@@ -1,0 +1,37 @@
+{
+  "description": "BC training and seen-cell evaluation for the T1 main table (12 demonstrations of one development family).",
+  "data": "data/t1",
+  "native_normalization": "configs/native_normalization.json",
+  "scene": "configs/scene.json",
+  "geometry": "configs/geometry.json",
+  "scoring": "configs/scoring.json",
+  "seeds": [
+    17,
+    18,
+    19
+  ],
+  "arms": [
+    "S",
+    "SG",
+    "SGshuffle"
+  ],
+  "training": {
+    "updates": 12000,
+    "anchors_per_episode": 8,
+    "peak_lr": 0.0003,
+    "min_lr": 1e-05,
+    "warmup_updates": 300,
+    "betas": [
+      0.9,
+      0.95
+    ],
+    "weight_decay": 0.0001,
+    "gradient_clip": 1.0,
+    "sampler_seed_offset": 1000,
+    "log_every": 300,
+    "threads": 4
+  },
+  "evaluation": {
+    "max_steps": 700
+  }
+}

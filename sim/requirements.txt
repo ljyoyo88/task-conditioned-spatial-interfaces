@@ -1,0 +1,12 @@
+# Scene generation, data collection, BC training/evaluation, tests and figures (CPU).
+# Versions used to produce and verify this release (Python 3.13, macOS arm64).
+torch==2.8.0
+numpy==2.2.6
+h5py==3.16.0
+mujoco==3.8.1
+robosuite==1.4.0
+hf-libero==0.1.4
+bddl==1.0.1
+matplotlib==3.11.2
+# The SmolVLA packages additionally need LeRobot at commit b6ec0060779550c0a157ae34feb89e0cf86012a8,
+# Python 3.12 and a CUDA GPU; exact pins are in rank1_controlled/smolvla/sg_probe/runtime-lock.json.

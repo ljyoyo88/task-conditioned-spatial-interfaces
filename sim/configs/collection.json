@@ -1,0 +1,219 @@
+{
+  "schema": 1,
+  "name": "bounded_portal_collection_v1",
+  "scope": "coverage_contract_before_candidate_generation",
+  "seed": 20260918,
+  "bindings": {
+    "scene": "configs/scene.json",
+    "geometry": "configs/geometry.json",
+    "scoring": "configs/scoring.json",
+    "teacher": "configs/teacher.json"
+  },
+  "candidate_pool": {
+    "batch_size": 512,
+    "max_batches": 4,
+    "proposals_per_stratum_per_batch": 64,
+    "stratum_axes": [
+      "translation_x_sign",
+      "translation_y_sign",
+      "basket_local_y_sign"
+    ],
+    "expand_when": "fewer_than_required_eligible_distinct_groups_in_any_stratum",
+    "expansion_information": [
+      "construction_validity",
+      "duplicate_groups",
+      "stratum"
+    ],
+    "teacher_success_filter": false,
+    "hidden_internal_resampling": false,
+    "incomplete_pool_action": "retain_all_records_and_stop_without_shrinking_counts"
+  },
+  "splits": {
+    "train": 128,
+    "validation": 32,
+    "test": 64,
+    "validation_donor": 8,
+    "test_donor": 8
+  },
+  "perturbations": {
+    "global_translation_xy_half_range_m": [
+      0.015,
+      0.015
+    ],
+    "independent_anchor_xy_half_range_m": [
+      0.01,
+      0.01
+    ],
+    "basket_local_xy_half_range_m": [
+      0.01,
+      0.01
+    ],
+    "nominal_anchors_xy_m": [
+      [
+        -0.15,
+        -0.2
+      ],
+      [
+        0.15,
+        -0.2
+      ]
+    ],
+    "nominal_basket_xy_m": [
+      0.0,
+      0.25
+    ],
+    "distractor_x_m": [
+      -0.3,
+      0.3
+    ],
+    "distractor_y_from_basket_m": -0.56,
+    "distribution": "independent_uniform_coordinates_conditioned_on_three_sign_strata",
+    "orientation": "fixed_native_asset_orientations_no_yaw_randomization",
+    "robot_reset": "inherited_canonical_Panda_no_joint_jitter",
+    "action_noise": "none",
+    "observation_noise": "none",
+    "lighting_camera_asset_randomization": "none",
+    "barrier_shape_and_relative_openings": "exact_geometry_v2_config_no_extra_jitter"
+  },
+  "grouping": {
+    "near_duplicate_max_object_xy_distance_m": 0.005,
+    "descriptor": "two_identity_assignments_all_five_movable_object_XY_positions",
+    "edge_rule": "declared_parentage_OR_all_corresponding_planned_positions_close_OR_all_corresponding_settled_positions_close",
+    "components": "transitive_closure_before_selection_and_split_assignment",
+    "development_exclusion": "entire_component_touching_either_retained_development_family",
+    "development_bundle": "configs/development_families.json",
+    "development_family_ids": [
+      "layout_000000",
+      "layout_000001"
+    ],
+    "representative": "lowest_proposal_index_physically_valid_member",
+    "selection": "hash_rank_component_representatives_within_stratum_then_fill_fixed_split_quotas",
+    "split_order": [
+      "train",
+      "validation",
+      "test",
+      "validation_donor",
+      "test_donor"
+    ],
+    "extra_valid_members": "retained_as_unselected_reserve_never_teacher_failure_replacements"
+  },
+  "physical_admission": {
+    "unit": "whole_family_all_six_physical_states",
+    "runtime_tolerances": "inherit_bound_scene_runtime_config",
+    "initial_fixture_penetration_tolerance": "inherit_bound_geometry_config",
+    "checks": [
+      "finite_supported_settled_objects_and_robot",
+      "penetration_speed_stability_and_reset_replay",
+      "initial_basket_empty_and_unobstructed",
+      "no_initial_robot_or_object_fixture_contact",
+      "candidates_front_of_barrier_destination_behind",
+      "disjoint_openings_and_barrier_ends_outside_transport_workspace",
+      "initial_candidate_roots_inside_task_height_and_XY_bounds",
+      "instruction_pair_exact_state_identity",
+      "geometry_pair_exact_S_and_proprio"
+    ],
+    "forbidden_filters": [
+      "teacher_success",
+      "policy_success",
+      "teacher_path_length",
+      "teacher_clearance",
+      "teacher_retry_count"
+    ],
+    "legacy_obstruction_a_b_planning_filter": "not_used_new_pool_constructs_v2_variants_directly",
+    "unsampled_render_validation": "pending_until_selected_RGB_materialization_never_inferred_from_CPU_checks"
+  },
+  "coverage": {
+    "assignments": [
+      0,
+      1
+    ],
+    "conditions": [
+      "clear",
+      "left_opening",
+      "right_opening"
+    ],
+    "targets": [
+      "alphabet_soup_1",
+      "cream_cheese_1"
+    ],
+    "training_positive_quota_per_cell": 1,
+    "validation_demonstration_quota_per_cell": 0,
+    "test_demonstration_quota_per_cell": 0,
+    "validation_selection": "learned_policy_rollouts_not_teacher_feasibility_or_demo_loss",
+    "attempts_per_training_cell": 3,
+    "attempt_order": [
+      {
+        "attempt": 0,
+        "grasp_z_delta_m": 0.0
+      },
+      {
+        "attempt": 1,
+        "grasp_z_delta_m": -0.002
+      },
+      {
+        "attempt": 2,
+        "grasp_z_delta_m": 0.002
+      }
+    ],
+    "teacher_class": "rank1_controlled.geometry_v2.teacher.PortalTeacher",
+    "attempt_horizon_steps": 700,
+    "route_segment_max_steps": 250,
+    "stop_after": "first_v2_clean_success_or_three_completed_attempts",
+    "positive_selection": "earliest_qualifying_attempt",
+    "missing_cells": "retained_coverage_deficit_blocks_balanced_dataset_freeze",
+    "extra_correction_attempts_authorized_by_this_version": 0,
+    "infrastructure_interruptions": "resume_same_attempt_or_exact_restart_same_config_not_a_teacher_retry",
+    "final_test_controller_tuning": false,
+    "attempt_recording": "CPU_all_attempts_full_states_actions_contacts_scores_no_RGB",
+    "positive_RGB": "replay_selected_success_actions_verify_exact_physics_and_scoring_then_render_every_observation",
+    "family_positive_selection_is_separate_from_admission": true
+  },
+  "geometry_donors": {
+    "training_source": "training_families_only_other_family_than_recipient",
+    "validation_source": "validation_donor_split_only",
+    "test_source": "test_donor_split_only",
+    "attempts_per_cell": 1,
+    "recipe": "nominal_PortalTeacher",
+    "success_required": false,
+    "snapshots": "all_recorded_control_observations_including_initial_and_failed_attempts",
+    "recipient_matching": [
+      "requested_object",
+      "valid_slot_count"
+    ],
+    "forbidden_matching": [
+      "phase",
+      "trajectory_time",
+      "difficulty",
+      "success"
+    ],
+    "RGB_required": false
+  },
+  "cost_accounting": {
+    "training_arms": 4,
+    "training_seeds": 2,
+    "evaluation_noise_replicates": 1,
+    "policy_horizon_for_budget_steps": 700,
+    "policy_horizon_status": "cost_envelope_only_live_protocol_pending",
+    "local_incremental_storage_cap_bytes": 250000000000,
+    "minimum_free_disk_bytes": 53687091200,
+    "limit_response": "pause_collection_keep_families_and_attempts_no_silent_downsampling"
+  },
+  "reports_required": [
+    "every_proposal_and_construction_rejection_reason",
+    "physical_rejection_rate_by_stratum_with_proposal_denominator",
+    "distinct_component_and_development_exclusion_counts",
+    "accepted_unselected_and_selected_families",
+    "geometric_straight_route_clearance_and_blocked_fraction",
+    "teacher_nominal_failure_and_retry_rate_only_after_collection",
+    "positive_coverage_deficits_by_family_and_all_twelve_cells",
+    "actual_CPU_render_storage_and_later_GPU_cost"
+  ],
+  "geometric_challenge_diagnostic": {
+    "routes_per_family": 8,
+    "definition": "initial_target_to_destination_XY_segment_crossing_each_obstructed_barrier_plane",
+    "clearance": "distance_to_nearest_gap_edge_minus_initial_target_collision_box_X_half_extent",
+    "challenge_tag": "at_least_one_of_eight_clearances_is_negative",
+    "admission_filter": false,
+    "interpretation": "geometric_proxy_not_robot_reachability_or_teacher_difficulty"
+  }
+}

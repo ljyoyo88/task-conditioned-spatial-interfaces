@@ -1,0 +1,19 @@
+{
+  "interfaces": "/path/to/lab/lab_interfaces.json",
+  "cases": [
+    {
+      "rgb_path": "/path/to/target_rgb.png",
+      "depth_path": "/path/to/target_depth.png",
+      "mask_path": "/path/to/target_mask.png",
+      "camera_info_path": "/path/to/camera_info.json",
+      "mesh_path": "/path/to/carton/mesh.obj"
+    },
+    {
+      "rgb_path": "/path/to/obstacle_rgb.png",
+      "depth_path": "/path/to/obstacle_depth.png",
+      "mask_path": "/path/to/obstacle_mask.png",
+      "camera_info_path": "/path/to/camera_info.json",
+      "mesh_path": "/path/to/obstacle/mesh.obj"
+    }
+  ]
+}

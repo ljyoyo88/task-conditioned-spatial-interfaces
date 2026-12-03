@@ -1,0 +1,24 @@
+{
+  "lerobot_commit": "b6ec0060779550c0a157ae34feb89e0cf86012a8",
+  "packages": {
+    "torch": "2.8.0",
+    "transformers": "5.5.4",
+    "tokenizers": "0.22.2",
+    "huggingface_hub": "1.32.0",
+    "safetensors": "0.8.0",
+    "accelerate": "1.15.0",
+    "numpy": "2.2.6",
+    "h5py": "3.16.0"
+  },
+  "backbone": {
+    "repo": "HuggingFaceTB/SmolVLM2-500M-Video-Instruct",
+    "revision": "7b375e1b73b11138ff12fe22c8f2822d8fe03467"
+  },
+  "native_source_sha256": {
+    "flow_matching.py": "ce1cff1aab02f971dacfc6f78779c6c6813a404165d2c16bf66c3ad2174049eb",
+    "smolvlm_with_expert.py": "996d3b0c713c0ed42b383aa2cf89b2e6f9868e337747c480a64adaecdc1073cf",
+    "modeling_smolvla.py": "37b1d56f37510732a087cf5c32c05cd15d6234201a3f002f108ec4c53438cc7d",
+    "normalize_processor.py": "f0cd88bec4c954a93ba1cc90300473b96eb177762789c1780cf07801fc1af9d6"
+  },
+  "provenance": "002 installed.freeze.txt and model-cache.json; archived source_modeling_smolvla/source_normalize_processor; expert/common flow source fetched at the exact commit"
+}

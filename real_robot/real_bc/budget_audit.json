@@ -1,0 +1,324 @@
+{
+  "checked_on": "2026-10-29",
+  "references": [
+    {
+      "path": "<REAL_REPO>/piper_sg_bc_handoff_20261029/reference/rank1_controlled/bc_long_training_001/protocol.json",
+      "sha256": "85d3e1d41c747b8ab4e383271bcaece1c4ad44a74fe15358867eb157c72d7363",
+      "start_update": 12000,
+      "final_update": 60000,
+      "additional_updates": 48000,
+      "role": "earlier 12k-to-60k stage, not the later final budget"
+    },
+    {
+      "path": "<SIMULATION_REPO>/rank1_controlled/bc_long_training_001/protocol.json",
+      "sha256": "85d3e1d41c747b8ab4e383271bcaece1c4ad44a74fe15358867eb157c72d7363",
+      "start_update": 12000,
+      "final_update": 60000,
+      "additional_updates": 48000,
+      "role": "earlier 12k-to-60k stage, not the later final budget"
+    }
+  ],
+  "reference_final_update": 120000,
+  "selected_final_update": 120000,
+  "selection_source": "Completed S/SG 120k continuation records and matched evaluation bindings confirm the 120k recipe.",
+  "schedule": "Inherited warmup300/cosine through12000; constant1e-5 from12001 through120000; optimizer and RNG state continue without restart",
+  "earlier_reference_final_update": 60000,
+  "completed_training": [
+    {
+      "path": "<SIMULATION_REPO>/rank1_controlled/bc_perception_boundary_001/revision_003/training_result.json",
+      "sha256": "df63a2251f3292232e10bec47ea6c55d576331c6d35609453e533ce721cf8a64",
+      "role": "Base/S completed continuation",
+      "models": [
+        {
+          "job_id": "n016_seed17_S",
+          "size": 16,
+          "seed": 17,
+          "arm": "S",
+          "start_update": 60000,
+          "updates": 120000,
+          "checkpoint": "rank1_controlled/bc_perception_boundary_001/revision_003/training/n016_seed17_S/checkpoint_120000.pt",
+          "checkpoint_sha256": "21d1e052c2e044e9ca668d2fa7bb77d501a4b473488193660b3e97f11cfa94db"
+        },
+        {
+          "job_id": "n016_seed18_S",
+          "size": 16,
+          "seed": 18,
+          "arm": "S",
+          "start_update": 60000,
+          "updates": 120000,
+          "checkpoint": "rank1_controlled/bc_perception_boundary_001/revision_003/training/n016_seed18_S/checkpoint_120000.pt",
+          "checkpoint_sha256": "aad789d9341f9e3cf3c3ee07325d626ff3c1490cce12296bfb12dfa3b67007ce"
+        },
+        {
+          "job_id": "n016_seed19_S",
+          "size": 16,
+          "seed": 19,
+          "arm": "S",
+          "start_update": 60000,
+          "updates": 120000,
+          "checkpoint": "rank1_controlled/bc_perception_boundary_001/revision_003/training/n016_seed19_S/checkpoint_120000.pt",
+          "checkpoint_sha256": "87dbd37c849fc48023047cc0b24efbaf06ac1ed5b2a20a051b1284cf95be8dfe"
+        }
+      ]
+    },
+    {
+      "path": "<SIMULATION_REPO>/rank1_controlled/bc_budget_extension_001/training/n016_seed17_SG/result.json",
+      "sha256": "3cd3eb2322b420e4df69fa7d3dbe5353e726cc7a860e5861494f0c7c6ceddf01",
+      "role": "Augmented/SG completed continuation",
+      "job_id": "n016_seed17_SG",
+      "size": 16,
+      "seed": 17,
+      "arm": "SG",
+      "start_update": 60000,
+      "updates": 120000,
+      "checkpoint": "rank1_controlled/bc_budget_extension_001/training/n016_seed17_SG/checkpoint_120000.pt",
+      "checkpoint_sha256": "73acbd98ace50f679f612e2157985c276f0cfe68c712e11de25e76650aaba0c1",
+      "ready_record": {
+        "path": "<SIMULATION_REPO>/rank1_controlled/bc_budget_extension_001/training/n016_seed17_SG/ready_120000.json",
+        "sha256": "eac9b8e83660b20350c87580acd6a63842cc4f54aef412f02e9580ece875ab9c",
+        "role": "final checkpoint readiness",
+        "update": 120000
+      }
+    },
+    {
+      "path": "<SIMULATION_REPO>/rank1_controlled/bc_budget_extension_001/training/n016_seed18_SG/result.json",
+      "sha256": "e6549e76260b63bde69d76d20c38c9d91409b915778728e94e899a874bb303bd",
+      "role": "Augmented/SG completed continuation",
+      "job_id": "n016_seed18_SG",
+      "size": 16,
+      "seed": 18,
+      "arm": "SG",
+      "start_update": 60000,
+      "updates": 120000,
+      "checkpoint": "rank1_controlled/bc_budget_extension_001/training/n016_seed18_SG/checkpoint_120000.pt",
+      "checkpoint_sha256": "ed0659776e33f90eb019fb1f150efb73c7dbd44256514697757c119c8041ddba",
+      "ready_record": {
+        "path": "<SIMULATION_REPO>/rank1_controlled/bc_budget_extension_001/training/n016_seed18_SG/ready_120000.json",
+        "sha256": "b85b584983e759d61a69f004bb9f672d8a85e5312e5d764d2f3be4e700371ff5",
+        "role": "final checkpoint readiness",
+        "update": 120000
+      }
+    },
+    {
+      "path": "<SIMULATION_REPO>/rank1_controlled/bc_budget_extension_001/training/n016_seed19_SG/result.json",
+      "sha256": "c8ff49bee5ef0821ed68bbc15d797ab54228b25bdcc3f082664c743b088ab872",
+      "role": "Augmented/SG completed continuation",
+      "job_id": "n016_seed19_SG",
+      "size": 16,
+      "seed": 19,
+      "arm": "SG",
+      "start_update": 60000,
+      "updates": 120000,
+      "checkpoint": "rank1_controlled/bc_budget_extension_001/training/n016_seed19_SG/checkpoint_120000.pt",
+      "checkpoint_sha256": "42bda1d4818511080c8725fa689a2b209b9f5a471cddf87cc165ba7b9ce067e6",
+      "ready_record": {
+        "path": "<SIMULATION_REPO>/rank1_controlled/bc_budget_extension_001/training/n016_seed19_SG/ready_120000.json",
+        "sha256": "413481e875c8a0e48d6a95790966d8feac87e94c486532307457fb7762f44c8a",
+        "role": "final checkpoint readiness",
+        "update": 120000
+      }
+    },
+    {
+      "path": "<SIMULATION_REPO>/rank1_controlled/bc_budget_extension_001/training/n064_seed17_SG/result.json",
+      "sha256": "03ba6ac026326db462241d43358b4bee5bd17d1835b2b5db12c5f2e029541fa7",
+      "role": "Augmented/SG completed continuation",
+      "job_id": "n064_seed17_SG",
+      "size": 64,
+      "seed": 17,
+      "arm": "SG",
+      "start_update": 60000,
+      "updates": 120000,
+      "checkpoint": "rank1_controlled/bc_budget_extension_001/training/n064_seed17_SG/checkpoint_120000.pt",
+      "checkpoint_sha256": "b666c3b39bd300699ee3c7d9921a30201b53b2021f268eb44b3c301e5c843ea7",
+      "ready_record": {
+        "path": "<SIMULATION_REPO>/rank1_controlled/bc_budget_extension_001/training/n064_seed17_SG/ready_120000.json",
+        "sha256": "dadc202dff122c51a4e01fc16a49cea20a9cbef15a7f6a0a49c82f57a248c354",
+        "role": "final checkpoint readiness",
+        "update": 120000
+      }
+    },
+    {
+      "path": "<SIMULATION_REPO>/rank1_controlled/bc_budget_extension_001/training/n064_seed18_SG/result.json",
+      "sha256": "a197b3d6b402568d29bb1a2a3d84761544d1c5ab3358ffcc1a73c2d831bda17c",
+      "role": "Augmented/SG completed continuation",
+      "job_id": "n064_seed18_SG",
+      "size": 64,
+      "seed": 18,
+      "arm": "SG",
+      "start_update": 60000,
+      "updates": 120000,
+      "checkpoint": "rank1_controlled/bc_budget_extension_001/training/n064_seed18_SG/checkpoint_120000.pt",
+      "checkpoint_sha256": "64d0269ca8cfa2035bfeaa052950a00edef4fe9845b7fc1e4da1b0ba5855408e",
+      "ready_record": {
+        "path": "<SIMULATION_REPO>/rank1_controlled/bc_budget_extension_001/training/n064_seed18_SG/ready_120000.json",
+        "sha256": "8c61d0651e6a1bb9f1c5ff47d50d5fe516331c7e01327d61b23a9b80dd89ee59",
+        "role": "final checkpoint readiness",
+        "update": 120000
+      }
+    },
+    {
+      "path": "<SIMULATION_REPO>/rank1_controlled/bc_budget_extension_001/training/n064_seed19_SG/result.json",
+      "sha256": "a852472212b2786272cd325978ddecfb16d6f76042208c4a13138777194a35ba",
+      "role": "Augmented/SG completed continuation",
+      "job_id": "n064_seed19_SG",
+      "size": 64,
+      "seed": 19,
+      "arm": "SG",
+      "start_update": 60000,
+      "updates": 120000,
+      "checkpoint": "rank1_controlled/bc_budget_extension_001/training/n064_seed19_SG/checkpoint_120000.pt",
+      "checkpoint_sha256": "149234f890f3bd55ac600662612c891501705181b3ee1ab77d192fbb7b4334e6",
+      "ready_record": {
+        "path": "<SIMULATION_REPO>/rank1_controlled/bc_budget_extension_001/training/n064_seed19_SG/ready_120000.json",
+        "sha256": "07578ae206e079386b9d7878585a348d7eb387c9488067d275a1b6d37ee8e0c6",
+        "role": "final checkpoint readiness",
+        "update": 120000
+      }
+    },
+    {
+      "path": "<SIMULATION_REPO>/rank1_controlled/bc_scaling_completion_001/training/n128_seed17_SG/result.json",
+      "sha256": "4868fae1076f81f03f6ece52b5fecbfd0e5abe9793c14dbda751ee8324dea1de",
+      "role": "Augmented/SG completed continuation",
+      "job_id": "n128_seed17_SG",
+      "size": 128,
+      "seed": 17,
+      "arm": "SG",
+      "start_update": 60000,
+      "updates": 120000,
+      "checkpoint": "rank1_controlled/bc_scaling_completion_001/training/n128_seed17_SG/checkpoint_120000.pt",
+      "checkpoint_sha256": "67b322de6209a0a48a053aec99d4d41866a2cc26289f7904a85a7e3a0116231a",
+      "ready_record": {
+        "path": "<SIMULATION_REPO>/rank1_controlled/bc_scaling_completion_001/training/n128_seed17_SG/ready_120000.json",
+        "sha256": "7b688e3e5847d5136afb44261020638b26b1cba1dae1e53e7b19e82d7409241f",
+        "role": "final checkpoint readiness",
+        "update": 120000
+      }
+    },
+    {
+      "path": "<SIMULATION_REPO>/rank1_controlled/bc_scaling_completion_001/training/n128_seed18_SG/result.json",
+      "sha256": "7eedd96d16e10ffb633e974fbf078f3f23312483d95178e206ca57bb94c96874",
+      "role": "Augmented/SG completed continuation",
+      "job_id": "n128_seed18_SG",
+      "size": 128,
+      "seed": 18,
+      "arm": "SG",
+      "start_update": 60000,
+      "updates": 120000,
+      "checkpoint": "rank1_controlled/bc_scaling_completion_001/training/n128_seed18_SG/checkpoint_120000.pt",
+      "checkpoint_sha256": "ba11c93c75b2fd6c0adc2398faa8c2098369156d233d778b7513fe7914712d0e",
+      "ready_record": {
+        "path": "<SIMULATION_REPO>/rank1_controlled/bc_scaling_completion_001/training/n128_seed18_SG/ready_120000.json",
+        "sha256": "e80379770925660d68d846d925fbceb97fe12ff14314e71c6947d3bcdcbcd004",
+        "role": "final checkpoint readiness",
+        "update": 120000
+      }
+    },
+    {
+      "path": "<SIMULATION_REPO>/rank1_controlled/bc_scaling_completion_001/training/n128_seed19_SG/result.json",
+      "sha256": "8d3b8a481099404d114b84cc43d0b6a3f662fbd9f836cb09ac4c3514a9e18f76",
+      "role": "Augmented/SG completed continuation",
+      "job_id": "n128_seed19_SG",
+      "size": 128,
+      "seed": 19,
+      "arm": "SG",
+      "start_update": 60000,
+      "updates": 120000,
+      "checkpoint": "rank1_controlled/bc_scaling_completion_001/training/n128_seed19_SG/checkpoint_120000.pt",
+      "checkpoint_sha256": "350044b74227d212b84bbab1453633080d5427c2f6a1bac0f1fb5bfb8be244ee",
+      "ready_record": {
+        "path": "<SIMULATION_REPO>/rank1_controlled/bc_scaling_completion_001/training/n128_seed19_SG/ready_120000.json",
+        "sha256": "00b57840dee7ced5115e550e5da77b10f68c873cc8ba1451e6fab68dfd289e06",
+        "role": "final checkpoint readiness",
+        "update": 120000
+      }
+    }
+  ],
+  "matched_evaluation": [
+    {
+      "path": "<SIMULATION_REPO>/rank1_controlled/bc_perception_boundary_001/revision_004/run_001/models.json",
+      "sha256": "4ef57595b5f6e4f8bc4eb3b4dfa5fa77fb7e1447d32274ed5f4058e7b43de808",
+      "role": "Evaluation bindings; checkpoint paths and recorded hashes match completed training",
+      "models": 9
+    },
+    {
+      "path": "<SIMULATION_REPO>/rank1_controlled/bc_perception_boundary_001/revision_004/run_001/protocol.json",
+      "sha256": "321ee155712d9bb947dd5f3006c8908d0ba177d58b05a426f76ea59583260af8",
+      "role": "Evaluation-only protocol",
+      "model_updates": 120000
+    },
+    {
+      "path": "<SIMULATION_REPO>/rank1_controlled/bc_perception_boundary_001/revision_004/run_001/summary.json",
+      "sha256": "556cb910abfaac66fad3606ab9d7501307632abdaaa7a6d5c27aced4478ce585",
+      "role": "Reused clean controls in matched 120k evaluation",
+      "clean_controls": [
+        {
+          "size": 16,
+          "arm": "SG",
+          "successes": 987,
+          "trials": 1152,
+          "success_percent": 85.67708333333333
+        },
+        {
+          "size": 16,
+          "arm": "S",
+          "successes": 307,
+          "trials": 1152,
+          "success_percent": 26.649305555555557
+        },
+        {
+          "size": 128,
+          "arm": "SG",
+          "successes": 1042,
+          "trials": 1152,
+          "success_percent": 90.45138888888889
+        }
+      ]
+    }
+  ],
+  "recipe_sources": [
+    {
+      "path": "<SIMULATION_REPO>/rank1_controlled/bc_perception_boundary_001/train_s120k.py",
+      "sha256": "0c38a8f9a9b2813181ef866ff8a5ced58b7cf00a87022e45a594c098b2f06c8e",
+      "role": "S continuation implementation; restores optimizer and RNG, lr=1e-5"
+    },
+    {
+      "path": "<SIMULATION_REPO>/rank1_controlled/bc_budget_extension_001/protocol.json",
+      "sha256": "a6b1c89ef4d824906f39641240eb63a0fa0bc621bc675c2bcfa1d4ab4e4fd373",
+      "role": "SG16/64 continuation protocol"
+    },
+    {
+      "path": "<SIMULATION_REPO>/rank1_controlled/bc_budget_extension_001/workflow.py",
+      "sha256": "438030be10abd5d37a1598e6ae4f95f9f596b706316d9c85c84949dd9596506d",
+      "role": "SG schedule implementation: warmup300/cosine to12k, constant1e-5 thereafter"
+    },
+    {
+      "path": "<SIMULATION_REPO>/rank1_controlled/bc_scaling_completion_001/protocol.json",
+      "sha256": "5607c3349d4ebac28597b4ecd2bdb55eb780c96efbe901a9663bd6e652415116",
+      "role": "SG128 continuation protocol"
+    }
+  ],
+  "separate_bimodal_experiment": [
+    {
+      "path": "<SIMULATION_REPO>/rank1_controlled/bc_bimodal_flow_001/formal_001/manifest.json",
+      "sha256": "cbc2f6a10b9d76f6ff3caa75c3b9071d7cfaaff6b128e5aa1f76ad6f2811398d",
+      "role": "Different task/recipe; not the real-robot S/SG recipe",
+      "updates_per_run": 120000
+    },
+    {
+      "path": "<SIMULATION_REPO>/rank1_controlled/bc_bimodal_flow_001/formal_001/analysis.json",
+      "sha256": "017658e05afe654c795fa7e949988ef69ca5f16011ac0d6851a17f0cba5c3564",
+      "role": "Teacher-qualified paired transport held-out test",
+      "mean_success_rates": {
+        "MSE": 0.9921875,
+        "FLOW": 0.9434895833333333
+      },
+      "scope": "teacher-qualified paired transport population, final120k checkpoints, prescribed10/10 fixed-noise execution"
+    },
+    {
+      "path": "<SIMULATION_REPO>/rank1_controlled/bc_bimodal_flow_001/formal_001/source/rank1_controlled/bc_bimodal_flow_001/train.py",
+      "sha256": "b1ba772ba232b28859024431e53cee59e0f6727eef7c5219412962ad40efb80e",
+      "role": "Warmup300/cosine over full120k; differs from S/SG continuation schedule"
+    }
+  ],
+  "verification_scope": "Read completed training records, protocols, source schedules and evaluation bindings. Matched recorded checkpoint hashes; no checkpoint deserialization, training or simulation execution."
+}
