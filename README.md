@@ -6,7 +6,7 @@ When robot demonstrations are scarce, what scene information does a manipulation
 
 **Author:** Jiayu Liang
 
-Based on my Master of Computer Science thesis, University of Sydney, 2026 (available on request).
+Based on my Master of Computer Science thesis, University of Sydney, 2026.
 
 ## TL;DR
 
